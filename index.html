@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 4 Vocabulary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap">
+<style>
+/* VOICE everyday learning for 13-year-olds doing homework on a phone
+   IDEA a piece of hand-woven brocade (thổ cẩm): woven stripe bands frame each exercise
+   PICTURE the brocade band at the top, then the exercise card itself
+   COLOUR white cloth, near-black thread ink, brocade red, indigo, turmeric yellow, leaf green
+   TYPE Baloo 2 for headings + Nunito for text (both support Vietnamese)
+   LAYOUT one column up to 820px: band, name, 5 step tabs, one exercise card, submit; same on phone */
+:root{color-scheme:light;--bg:#ffffff;--ink:#1d1a2b;--mut:#5d5870;--red:#d7263d;--ind:#3d348b;--yel:#f4b400;--grn:#1b998b;--soft:#f3f1f8;--line:#dcd8e8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.08;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;padding:6px 14px;font-weight:700}
+button:hover{border-color:var(--ind)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+input[type=text]{font-size:17px;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;width:100%;background:#fff}
+.band{height:30px;background:
+ linear-gradient(135deg,var(--red) 25%,transparent 25%) 0 0/30px 30px,
+ linear-gradient(225deg,var(--red) 25%,transparent 25%) 0 0/30px 30px,
+ linear-gradient(315deg,var(--yel) 25%,transparent 25%) 15px 0/30px 30px,
+ linear-gradient(45deg,var(--yel) 25%,transparent 25%) 15px 0/30px 30px,var(--ind)}
+.stripe{height:8px;background:repeating-linear-gradient(90deg,var(--ink) 0 10px,var(--grn) 10px 20px,var(--red) 20px 30px)}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+header .wrap{padding-block:18px 8px}
+header h1{font-size:clamp(30px,6vw,44px);color:var(--ind)}
+header p{margin:4px 0 0;color:var(--mut)}
+.who{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:14px 0 4px}
+.who label{font-weight:800}
+.who input{flex:1 1 220px}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:12px 0;position:sticky;top:0;background:#fff;z-index:3;border-bottom:2px solid var(--soft)}
+.steps button{flex:1 0 auto;padding:6px 12px;font-size:15px}
+.steps button[aria-current=true]{background:var(--ind);color:#fff;border-color:var(--ind)}
+.steps button.done::after{content:" ✓";color:var(--grn)}
+.steps button[aria-current=true].done::after{color:var(--yel)}
+.card{margin:16px 0 28px;border:3px solid var(--ind);border-radius:22px;overflow:hidden}
+.card>.stripe{height:6px}
+.inner{padding:clamp(16px,4vw,28px)}
+.card h2{font-size:clamp(24px,4.5vw,32px);color:var(--red)}
+.task{color:var(--mut);margin:4px 0 16px}
+.tag{display:inline-block;font-size:13px;font-weight:800;border-radius:99px;padding:2px 10px;background:var(--soft);color:var(--ind);margin-left:6px;vertical-align:middle}
+.grp{margin:16px 0 6px;font:800 18px/1.2 "Baloo 2",Nunito,sans-serif;color:var(--grn)}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.w{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:14px;padding:8px 10px;background:#fff;text-align:left}
+.w b{display:block;font-size:18px}
+.w small{color:var(--mut);font-size:14px}
+.w .spk{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--yel);border:0;padding:0}
+.w.heard{border-color:var(--grn);background:#effaf8}
+.spk svg{width:22px;height:22px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:start;padding:12px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.num{font:800 18px/1 "Baloo 2",Nunito,sans-serif;color:var(--ind);width:32px;height:32px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.q{grid-column:2}
+.q p{margin:0 0 6px}
+.q .hint{color:var(--mut);font-size:15px}
+.cap{font-weight:800;color:var(--red);letter-spacing:.02em}
+.inline{display:flex;gap:8px;align-items:center}
+.inline input{flex:1}
+.ok input,.ok .line{border-color:var(--grn)!important;background:#effaf8}
+.no input,.no .line{border-color:var(--red)!important;background:#fdeef0}
+.fix{font-size:15px;color:var(--red);margin-top:4px}
+.line{min-height:56px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px;border:2px dashed var(--ind);border-radius:14px;margin-bottom:8px}
+.line:empty::before{content:"Chạm vào các cụm từ bên dưới theo đúng thứ tự";color:var(--mut);font-size:15px}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--soft);border-color:var(--soft);border-radius:99px;font-size:16px;padding:6px 14px}
+.line .chip{background:var(--ind);border-color:var(--ind);color:#fff}
+.passage{background:var(--soft);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+.passage h3{font-size:22px;color:var(--ind);margin-bottom:6px}
+.passage p{margin:0 0 10px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+.opt{text-align:left;font-weight:600}
+.opt[aria-pressed=true]{background:var(--ind);color:#fff;border-color:var(--ind)}
+.ok .opt.right,.no .opt.right{background:var(--grn);border-color:var(--grn);color:#fff}
+.no .opt[aria-pressed=true]:not(.right){background:var(--red);border-color:var(--red)}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:18px}
+.go{background:var(--ind);color:#fff;border-color:var(--ind)}
+.submit{background:var(--red);color:#fff;border-color:var(--red);font-size:18px;padding:10px 22px}
+.rate{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:15px;flex-wrap:wrap}
+.panel{border:3px solid var(--grn);border-radius:22px;padding:20px;margin:16px 0 28px}
+.panel h2{color:var(--grn);font-size:30px}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:14px 0}
+.scores div{background:var(--soft);border-radius:14px;padding:10px 14px}
+.scores b{display:block;font:800 30px/1 "Baloo 2",Nunito,sans-serif;color:var(--ind);white-space:nowrap}
+.msg{padding:10px 14px;border-radius:12px;background:#fff7dc;margin:10px 0}
+.msg.err{background:#fdeef0}
+.dlg{position:fixed;inset:0;background:rgba(29,26,43,.5);display:none;place-items:center;padding:16px;z-index:9}
+.dlg.on{display:grid}
+.dlg>div{background:#fff;border-radius:18px;padding:20px;max-width:440px;width:100%}
+.dlg h3{font-size:24px;color:var(--red);margin-bottom:8px}
+footer{color:var(--mut);font-size:14px;padding:8px 0 28px}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<div class="band" aria-hidden="true"></div><div class="stripe" aria-hidden="true"></div>
+<header><div class="wrap">
+  <h1>Unit 4 · Ethnic groups of Viet Nam</h1>
+  <p>Ôn tập từ vựng – Junior C. Làm lần lượt 5 bài, rồi bấm <b>Nộp bài</b> ở cuối Bài 5.</p>
+  <div class="who"><label for="name">Họ và tên:</label><input type="text" id="name" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn An"></div>
+</div></header>
+<nav class="wrap steps" id="steps" aria-label="Các bài"></nav>
+<main class="wrap" id="main"></main>
+<footer class="wrap">Từ vựng lấy từ phiếu bài tập Unit 4 – Ethnic groups of Viet Nam. Bài 1 không tính điểm.</footer>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div><h3 id="dlgT"></h3><p id="dlgP"></p><div class="nav"><button id="dlgNo">Quay lại làm tiếp</button><button class="submit" id="dlgYes">Nộp luôn</button></div></div></div>
+<script>
+{
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLScW-4nM3a31dc67dOKE1PigqBeOyeozsXgxsHsTOd9qWLCGGg/formResponse';
+const ENTRY={name:'entry.1274844784',e2:'entry.539977570',e3:'entry.245215506',e4:'entry.1272539801',e5:'entry.213483702'};
+
+const VOCAB=[
+ ['Places & things',[['bamboo dance','múa sạp'],['Rong house','nhà rông'],['stilt house','nhà sàn'],['communal house','đình làng, nhà chung'],['terraced fields','ruộng bậc thang'],['waterwheel','guồng nước'],['pagoda','chùa'],['temple','đền'],['open-air market','chợ ngoài trời, chợ phiên'],['boarding school','trường nội trú'],['costume','trang phục'],['shawl','khăn piêu'],['gong','cồng, chiêng'],['musical instrument','nhạc cụ'],['folk dance','múa dân gian']]],
+ ['Culture & people',[['culture','văn hóa'],['heritage','di sản'],['ceremony','nghi lễ'],['festival','lễ hội'],['worship','thờ cúng'],['ancestor','tổ tiên'],['ethnic','thuộc dân tộc'],['diverse','đa dạng'],['local','thuộc địa phương'],['hold (held)','tổ chức (đã tổ chức)']]],
+ ['Word families',[['symbolize','tượng trưng'],['entrance','lối vào'],['traditional','truyền thống'],['religious','thuộc tôn giáo'],['colourful','sặc sỡ'],['artist','nghệ sĩ'],['mountainous','có nhiều núi, miền núi'],['speciality','đặc sản'],['unforgettable','không thể quên'],['southern','thuộc phía nam']]]
+];
+const SPELL=[['costume','trang phục'],['pagoda','chùa'],['waterwheel','guồng nước'],['heritage','di sản'],['ceremony','nghi lễ'],['worship','thờ cúng'],['diverse','đa dạng'],['festival','lễ hội'],['temple','đền'],['ancestor','tổ tiên']];
+const FORMS=[
+ ['The H\'Mong people wear very ____ clothes at the Tet festival.','COLOUR',['colourful','colorful']],
+ ['Viet Nam is famous for its cultural ____: there are 54 ethnic groups.','DIVERSE',['diversity']],
+ ['Watching the Gong Festival was an ____ experience for the tourists.','FORGET',['unforgettable']],
+ ['We visited a ____ village where people still weave cloth by hand.','TRADITION',['traditional']],
+ ['Sa Pa is a ____ area with many beautiful terraced fields.','MOUNTAIN',['mountainous']],
+ ['The ____ of the Rong house is very high above the ground.','ENTER',['entrance']],
+ ['Bamboo-tube rice is a famous ____ of the Thai people.','SPECIAL',['speciality','specialty']],
+ ['The Kate Festival is an important ____ event of the Cham people.','RELIGION',['religious']],
+ ['Many ____ come to Hoa Binh to paint the Muong villages.','ART',['artists']],
+ ['The Khmer people mostly live in the ____ provinces of Viet Nam.','SOUTH',['southern']]
+];
+const ORDER=[
+ ['The Thai people','worship','their ancestors','at home.'],
+ ['Many ethnic minority students','study','at','boarding schools.'],
+ ['The Gong Festival','is held','every year','in the Central Highlands.'],
+ ['Local women','sell','colourful shawls','at the open-air market.'],
+ ['Viet Nam','has','a rich cultural heritage','with 54 ethnic groups.']
+];
+const PASSAGE=['A trip to a Bahnar village',
+ 'Last summer, Lan and her family visited a Bahnar village in Kon Tum, in the Central Highlands. The first thing she saw was the Rong house. It stood in the middle of the village, and its roof was very tall. The village guide said that the Bahnar people hold their important ceremonies and festivals there.',
+ 'In the evening, Lan watched a festival in front of the Rong house. The men played gongs, and the women in colourful traditional costumes danced around a fire. The guide explained that the Space of Gong Culture in the Central Highlands is a world heritage.',
+ 'The next morning, the family went to a local open-air market. People sold vegetables, handmade baskets and rice cooked in bamboo tubes, a speciality of the area. Lan bought a small gong as a souvenir. She said it was an unforgettable trip, and she wants to learn more about the diverse cultures of Viet Nam.'];
+const READ=[
+ ['Where is the Bahnar village that Lan visited?',['In Sa Pa','In Kon Tum','In Ha Giang','In Hoa Binh'],1],
+ ['What is special about the Rong house?',['It has a very tall roof.','It is very small.','It is made of stone.','It stands next to a river.'],0],
+ ['Who played the gongs at the festival?',['The women','The children','The men','The guide'],2],
+ ['Which of the following is NOT mentioned as something sold at the market?',['vegetables','handmade baskets','rice in bamboo tubes','silk shawls'],3],
+ ['The word "unforgettable" in the passage is closest in meaning to …',['boring','very memorable','very difficult','very short'],1]
+];
+
+const ST={step:0,heard:{},spell:Array(10).fill(''),form:Array(10).fill(''),order:ORDER.map(()=>[]),pools:ORDER.map(a=>shuffle(a.map((w,k)=>k))),read:Array(5).fill(null),sent:false,checked:false};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(a.every((v,i)=>v===i)&&a.length>1)a.push(a.shift());return a}
+const $=s=>document.querySelector(s);
+const norm=s=>s.trim().toLowerCase().replace(/[’']/g,"'").replace(/\s+/g,' ');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let rate=0.85,voice=null;
+function pickVoice(){const v=speechSynthesis.getVoices();voice=v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t){if(!('speechSynthesis' in window)){toast('Trình duyệt này chưa hỗ trợ phát âm. Con hãy mở bằng Chrome hoặc Safari nhé.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,''));u.lang='en-GB';if(voice)u.voice=voice;u.rate=rate;speechSynthesis.speak(u)}
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#1d1a2b"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" stroke="#1d1a2b" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+function toast(t){const m=document.createElement('div');m.className='msg';m.textContent=t;$('#main').prepend(m);setTimeout(()=>m.remove(),4000)}
+
+const TITLES=['Bài 1','Bài 2','Bài 3','Bài 4','Bài 5'];
+function score(){
+ const s2=ST.spell.map((v,i)=>norm(v)===SPELL[i][0]);
+ const s3=ST.form.map((v,i)=>FORMS[i][2].includes(norm(v)));
+ const s4=ST.order.map((o,i)=>o.length===ORDER[i].length&&o.every((k,j)=>k===j));
+ const s5=ST.read.map((v,i)=>v===READ[i][2]);
+ return {s2,s3,s4,s5};
+}
+const cnt=a=>a.filter(Boolean).length;
+function doneFlags(){return [Object.keys(ST.heard).length>0,ST.spell.every(v=>v.trim()),ST.form.every(v=>v.trim()),ST.order.every((o,i)=>o.length===ORDER[i].length),ST.read.every(v=>v!==null)]}
+function steps(){const d=doneFlags();$('#steps').innerHTML=TITLES.map((t,i)=>`<button data-s="${i}" aria-current="${ST.step===i}" class="${d[i]?'done':''}">${t}</button>`).join('')+(ST.checked?`<button data-s="9" aria-current="${ST.step===9}">Kết quả</button>`:'')}
+$('#steps').onclick=e=>{const b=e.target.closest('[data-s]');if(b){ST.step=+b.dataset.s;render()}};
+function card(title,task,tag,body,i){return `<section class="card"><div class="stripe"></div><div class="inner"><h2>${title}${tag?`<span class="tag">${tag}</span>`:''}</h2><p class="task">${task}</p>${body}<div class="nav">${i>0?`<button data-go="${i-1}">← ${TITLES[i-1]}</button>`:'<span></span>'}${i<4?`<button class="go" data-go="${i+1}">${TITLES[i+1]} →</button>`:(ST.checked?'':'<button class="submit" id="submit">Nộp bài</button>')}</div></div></section>`}
+const rateCtl=()=>`<div class="rate"><label for="rt">Tốc độ đọc</label><input type="range" id="rt" min="0.5" max="1.1" step="0.05" value="${rate}" style="width:140px"><span id="rv">${rate}</span></div>`;
+
+function render(){
+ steps();const m=$('#main');const R=ST.checked?score():null;const i=ST.step;
+ if(i===9){m.innerHTML=result();bind();return}
+ if(i===0){
+  m.innerHTML=card('Bài 1 · Listen and repeat','Chạm vào từ để nghe, sau đó đọc to theo 2–3 lần. Từ đã nghe sẽ chuyển màu xanh.','Không tính điểm',rateCtl()+VOCAB.map(g=>`<div class="grp">${g[0]}</div><div class="words">${g[1].map(w=>`<button class="w ${ST.heard[w[0]]?'heard':''}" data-say="${esc(w[0])}"><span class="spk">${SPK}</span><span><b>${esc(w[0])}</b><small>${esc(w[1])}</small></span></button>`).join('')}</div>`).join(''),0);
+ }else if(i===1){
+  m.innerHTML=card('Bài 2 · Spelling','Nghe từ (bấm loa), đọc nghĩa tiếng Việt và gõ lại từ tiếng Anh cho đúng chính tả.','10 câu',rateCtl()+SPELL.map((w,k)=>`<div class="row ${R?(R.s2[k]?'ok':'no'):''}"><span class="num">${k+1}</span><div class="q"><p class="hint">${esc(w[1])} · ${w[0].length} chữ cái</p><div class="inline"><button class="w spk" data-say="${esc(w[0])}" aria-label="Nghe từ ${k+1}">${SPK}</button><input type="text" data-sp="${k}" value="${esc(ST.spell[k])}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu ${k+1}" ${R?'readonly':''}></div>${R&&!R.s2[k]?`<div class="fix">Đáp án: <b>${w[0]}</b></div>`:''}</div></div>`).join(''),1);
+ }else if(i===2){
+  m.innerHTML=card('Bài 3 · Word form','Viết dạng đúng của từ in HOA để hoàn thành câu.','10 câu',FORMS.map((f,k)=>`<div class="row ${R?(R.s3[k]?'ok':'no'):''}"><span class="num">${k+1}</span><div class="q"><p>${esc(f[0]).replace('____','<b>________</b>')} <span class="cap">(${f[1]})</span></p><input type="text" data-fm="${k}" value="${esc(ST.form[k])}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Câu ${k+1}" ${R?'readonly':''}>${R&&!R.s3[k]?`<div class="fix">Đáp án: <b>${f[2][0]}</b></div>`:''}</div></div>`).join(''),2);
+ }else if(i===3){
+  m.innerHTML=card('Bài 4 · Sentence building','Chạm vào các cụm từ theo đúng thứ tự để tạo câu hoàn chỉnh. Chạm vào cụm ở dòng trên để bỏ ra.','5 câu',ORDER.map((s,k)=>`<div class="row ${R?(R.s4[k]?'ok':'no'):''}"><span class="num">${k+1}</span><div class="q"><div class="line" data-ln="${k}">${ST.order[k].map((w,j)=>`<button class="chip" data-rm="${k}:${j}" ${R?'disabled':''}>${esc(s[w])}</button>`).join('')}</div><div class="pool">${ST.pools[k].filter(w=>!ST.order[k].includes(w)).map(w=>`<button class="chip" data-add="${k}:${w}" ${R?'disabled':''}>${esc(s[w])}</button>`).join('')}</div>${R&&!R.s4[k]?`<div class="fix">Đáp án: <b>${esc(s.join(' '))}</b></div>`:''}</div></div>`).join(''),3);
+ }else{
+  m.innerHTML=card('Bài 5 · Reading','Đọc đoạn văn và chọn đáp án đúng cho mỗi câu hỏi.','5 câu',`<div class="passage"><h3>${PASSAGE[0]}</h3>${PASSAGE.slice(1).map(p=>`<p>${p}</p>`).join('')}</div>`+READ.map((q,k)=>`<div class="row ${R?(R.s5[k]?'ok':'no'):''}"><span class="num">${k+1}</span><div class="q"><p>${esc(q[0])}</p><div class="opts">${q[1].map((o,j)=>`<button class="opt ${R&&j===q[2]?'right':''}" data-rd="${k}:${j}" aria-pressed="${ST.read[k]===j}" ${R?'disabled':''}>${'ABCD'[j]}. ${esc(o)}</button>`).join('')}</div></div></div>`).join(''),4);
+ }
+ bind();
+}
+function bind(){
+ const m=$('#main');
+ m.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>{say(b.dataset.say);if(ST.step===0){ST.heard[b.dataset.say]=1;b.classList.add('heard');steps()}});
+ m.querySelectorAll('[data-sp]').forEach(x=>x.oninput=()=>{ST.spell[+x.dataset.sp]=x.value;steps()});
+ m.querySelectorAll('[data-fm]').forEach(x=>x.oninput=()=>{ST.form[+x.dataset.fm]=x.value;steps()});
+ m.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const[k,w]=b.dataset.add.split(':').map(Number);ST.order[k].push(w);render()});
+ m.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const[k,j]=b.dataset.rm.split(':').map(Number);ST.order[k].splice(j,1);render()});
+ m.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>{const[k,j]=b.dataset.rd.split(':').map(Number);ST.read[k]=j;render()});
+ m.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ST.step=+b.dataset.go;render();window.scrollTo({top:0,behavior:'smooth'})});
+ const rt=$('#rt');if(rt)rt.oninput=()=>{rate=+rt.value;$('#rv').textContent=rate};
+ const sb=$('#submit');if(sb)sb.onclick=trySubmit;
+ const rs=$('#resend');if(rs)rs.onclick=send;
+}
+function trySubmit(){
+ const name=$('#name').value.trim();
+ if(!name){dialog('Con chưa nhập họ tên','Hãy nhập họ và tên ở đầu trang để cô biết bài của ai nhé.',false);$('#name').focus();return}
+ const d=doneFlags().slice(1),miss=TITLES.slice(1).filter((t,i)=>!d[i]);
+ if(miss.length)dialog('Con chưa làm xong',`Còn câu chưa làm ở: ${miss.join(', ')}. Câu bỏ trống sẽ bị tính là sai.`,true);
+ else dialog('Nộp bài?','Sau khi nộp, con sẽ không sửa được đáp án nữa.',true);
+}
+function dialog(t,p,canGo){$('#dlgT').textContent=t;$('#dlgP').textContent=p;$('#dlgYes').style.display=canGo?'':'none';$('#dlg').classList.add('on')}
+$('#dlgNo').onclick=()=>$('#dlg').classList.remove('on');
+$('#dlgYes').onclick=()=>{$('#dlg').classList.remove('on');ST.checked=true;$('#name').readOnly=true;ST.step=9;render();send()};
+function detail(list,ans,user){return list.map((ok,i)=>`${i+1}${ok?'✓':'✗('+(user[i]||'bỏ trống')+' → '+ans[i]+')'}`).join('; ')}
+function payload(){
+ const R=score();
+ const e2=`${cnt(R.s2)}/10 | `+detail(R.s2,SPELL.map(w=>w[0]),ST.spell.map(v=>v.trim()));
+ const e3=`${cnt(R.s3)}/10 | `+detail(R.s3,FORMS.map(f=>f[2][0]),ST.form.map(v=>v.trim()));
+ const e4=`${cnt(R.s4)}/5 | `+detail(R.s4,ORDER.map(s=>s.join(' ')),ST.order.map((o,i)=>o.map(k=>ORDER[i][k]).join(' ')));
+ const e5=`${cnt(R.s5)}/5 | `+detail(R.s5,READ.map(q=>'ABCD'[q[2]]),ST.read.map(v=>v===null?'':'ABCD'[v]));
+ return {R,e2,e3,e4,e5};
+}
+let sendState='wait';
+async function send(){
+ const {e2,e3,e4,e5}=payload();
+ const body=new URLSearchParams();
+ body.append(ENTRY.name,$('#name').value.trim());body.append(ENTRY.e2,e2);body.append(ENTRY.e3,e3);body.append(ENTRY.e4,e4);body.append(ENTRY.e5,e5);
+ sendState='sending';if(ST.step===9)render();
+ try{await fetch(FORM,{method:'POST',mode:'no-cors',body});sendState='ok';ST.sent=true}catch(e){sendState='err'}
+ if(ST.step===9)render();
+}
+function result(){
+ const {R}=payload();const tot=cnt(R.s2)+cnt(R.s3)+cnt(R.s4)+cnt(R.s5);
+ const msg=sendState==='ok'?'<div class="msg">Đã gửi kết quả cho cô. Con có thể xem lại từng bài để biết câu sai và đáp án đúng.</div>':sendState==='err'?'<div class="msg err">Chưa gửi được kết quả (có thể do mất mạng). Con kiểm tra kết nối rồi bấm “Gửi lại” nhé. <button id="resend">Gửi lại</button></div>':'<div class="msg">Đang gửi kết quả cho cô…</div>';
+ return `<section class="panel"><h2>Kết quả của ${esc($('#name').value.trim())}</h2>${msg}<div class="scores"><div>Bài 2 · Spelling<b>${cnt(R.s2)}/10</b></div><div>Bài 3 · Word form<b>${cnt(R.s3)}/10</b></div><div>Bài 4 · Sentences<b>${cnt(R.s4)}/5</b></div><div>Bài 5 · Reading<b>${cnt(R.s5)}/5</b></div><div>Tổng<b>${tot}/30</b></div></div><p>Bấm vào Bài 2 – Bài 5 ở thanh trên để xem lại: câu đúng màu xanh, câu sai màu đỏ kèm đáp án.</p></section>`;
+}
+render();
+}
+</script>
+</body>
+</html>
